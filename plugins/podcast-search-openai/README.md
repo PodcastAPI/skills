@@ -1,6 +1,6 @@
 # Podcast Search by Listen Notes for ChatGPT and Codex
 
-A plugin for ChatGPT and Codex for podcast research, PR lead discovery, and on-demand media monitoring, powered by the [Listen Notes Podcast API](https://www.podcastapi.com/).
+A plugin for ChatGPT and Codex for podcast research, PR lead discovery, media monitoring, and on-demand episode transcription, powered by the [Listen Notes Podcast API](https://www.podcastapi.com/).
 
 Published by **Listen Notes, Inc.** Contact: [hello@listennotes.com](mailto:hello@listennotes.com).
 
@@ -10,7 +10,10 @@ Published by **Listen Notes, Inc.** Contact: [hello@listennotes.com](mailto:hell
 - Find relevant podcasts and available producer contacts for PR outreach planning.
 - Check recent podcast episode titles and descriptions for mentions of a brand, company, competitor, or person, with dates and source links. Run a new search to check for later coverage; the plugin does not schedule alerts.
 - Filter results by publication date, episode count, and other supported criteria.
-- Explore recommendations, read playlists, and retrieve available transcripts.
+- Explore recommendations, read playlists, and retrieve publisher-provided transcripts with an eligible API plan.
+- Generate speaker-labeled transcripts for Listen Notes episodes. Review the estimated charge, per-minute rate, and included and remaining minutes before approving transcription in chat.
+- Check transcription status and list completed transcripts with signed links for available TXT, SRT, VTT, and word-level JSON files. Links expire after 15 minutes.
+- See your current Podcast API billing cycle, recorded request and transcription charges, remaining transcription minutes, and estimated total.
 - View podcast cards with artwork, publisher details, episode counts, and available Web, RSS, Apple Podcasts, and Email buttons. Email opens a contact dialog with a copy action.
 - View episode cards with publication dates, duration, **Listen on Listen Notes**, and **Download audio** links when an audio URL is available. The download link opens the original audio URL so users can save the file manually in their browser. The browser may display its own player before saving.
 - Both card types show available Listen Score and global-rank badges beside the podcast name. Unavailable scores are omitted.
@@ -24,9 +27,9 @@ When the client requests authorization, sign in to Listen Notes and select an ex
 
 You need Podcast API access through your own API account or an API team. See [API access information](https://www.listennotes.com/api/mcp/access/) for account and field requirements. Complete authorization through Listen Notes; keep API keys and access tokens out of chat.
 
-The MCP service is free. Production API requests use the selected API app's existing plan and billing.
+The MCP service is free. API requests use the selected app's existing plan and billing. Transcription beyond your included minutes is billed to the connected API account at its usual rate.
 
-The tools read accessible playlists but do not edit them, send outreach, or transcribe uploaded audio. [Privacy Policy](https://www.listennotes.com/privacy/) and [Terms of Service](https://www.listennotes.com/terms/) apply.
+The plugin transcribes episodes indexed by Listen Notes. [Privacy Policy](https://www.listennotes.com/privacy/) and [Terms of Service](https://www.listennotes.com/terms/) apply.
 
 ## Example requests
 
@@ -34,8 +37,11 @@ The tools read accessible playlists but do not edit them, send outreach, or tran
 - "Find PR leads: technology podcasts with fewer than 30 episodes and available producer contacts."
 - "Find podcast episodes mentioning Cloudflare in the past 30 days for media monitoring."
 - "Pick a random podcast episode I can listen to."
+- "Find a transcript for this episode, or show me an estimate to generate one."
+- "Show my latest three completed transcripts with SRT download links."
+- "How much have I spent this billing cycle, and how many transcription minutes do I have left?"
 
-The bundled [podcast-mcp skill](skills/podcast-mcp/SKILL.md) provides research workflows, source-link guidance, and handling for pagination and unavailable data.
+The bundled [podcast-mcp skill](skills/podcast-mcp/SKILL.md) covers research, source links, transcription approval, downloads, and billing.
 
 ## Install from a GitHub marketplace
 

@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "podcast-search",
-  "version": "1.0.6",
-  "description": "Research podcasts, find PR leads through available producer contacts, and monitor podcast mentions of brands, companies, and people with Listen Notes.",
+  "version": "1.1.0",
+  "description": "Research podcasts, find PR leads, monitor mentions, generate speaker-labeled episode transcripts, and check your Podcast API usage and billing.",
   "author": {
     "name": "Listen Notes, Inc.",
     "email": "hello@listennotes.com",
@@ -11,24 +11,24 @@
   "homepage": "https://www.listennotes.com/api/mcp/",
   "repository": "https://github.com/PodcastAPI/skills",
   "license": "MIT",
-  "keywords": ["podcast", "podcasts", "episodes", "interviews", "podcast search", "podcast research", "podcast discovery", "podcast contacts", "PR leads", "public relations", "media monitoring", "brand mentions", "transcripts"],
+  "keywords": ["podcast", "podcasts", "episodes", "interviews", "podcast search", "podcast research", "podcast discovery", "podcast contacts", "PR leads", "public relations", "media monitoring", "brand mentions", "transcripts", "podcast transcription", "speaker-labeled transcripts"],
   "extensions": {
     "com.openai": {
       "interface": {
         "displayName": "Podcast Search by Listen Notes",
         "shortDescription": "PR leads & media monitoring",
-        "longDescription": "Podcast research, PR lead discovery, and media monitoring for communications teams, marketers, founders, and researchers. Search podcasts, episodes, and guest interviews by topic, person, brand, or keyword. Filter results by publication date, language, genre, or episode count to focus your research.\n\nFind PR leads: discover relevant podcasts, evaluate show details and available Listen Score and global-rank badges, and view available producer email addresses to plan your outreach.\n\nMonitor media mentions: search podcast episode titles and descriptions for your brand, company, competitors, or spokespeople. Review matching episodes with publication dates and source links. Run a new search whenever you want to check for recent coverage.\n\nExplore podcast and episode cards with Listen Notes, publisher website, Apple Podcasts, and RSS links where available. Email opens a contact dialog when accessible. Episode cards provide Listen on Listen Notes and manual audio download links when available. You can also read accessible playlists and retrieve available transcripts.\n\nConnect your Listen Notes account and select a Podcast API app. Account owners can create an app during authorization; team members select an existing app. Available data and features follow your API account's permissions. Restricted Email and RSS buttons explain the required access. The tools are read-only: they cannot send outreach, edit playlists, schedule monitoring alerts, or transcribe uploaded audio.",
+        "longDescription": "Podcast research, PR lead discovery, and media monitoring for communications teams, marketers, founders, and researchers. Search podcasts, episodes, and guest interviews by topic, person, brand, or keyword. Filter results by publication date, language, genre, or episode count.\n\nFind PR leads with show details, available Listen Score and global-rank badges, and available producer email addresses. Check podcast episode titles and descriptions for recent mentions of your brand, company, competitors, or spokespeople. Review matching episodes with publication dates and source links.\n\nRead available publisher-provided transcripts with an eligible API plan. If an episode has no available transcript, generate a speaker-labeled transcript on demand. Before starting, the plugin shows the estimated charge, per-minute rate, and included and remaining minutes, then waits for your approval in chat. Usage beyond the included minutes is billed to your connected Podcast API account. Check status, summarize the transcript, or download available TXT, SRT, VTT, and word-level JSON files.\n\nConnect your Listen Notes account and select a Podcast API app. Check the account's current billing cycle, recorded request and transcription charges, remaining transcription minutes, and estimated total. Account owners can create an API app during authorization. Team members select an existing app.\n\nExplore podcast and episode cards, source links, available audio downloads, and accessible playlists. Restricted Email and RSS buttons explain the required access.",
         "developerName": "Listen Notes, Inc.",
         "category": "Business & Operations",
-        "capabilities": ["Search", "Read", "Interactive"],
+        "capabilities": ["Search", "Read", "Transcribe", "Interactive"],
         "websiteURL": "https://www.listennotes.com/api/mcp/",
         "supportURL": "https://www.listennotes.com/contact/",
         "privacyPolicyURL": "https://www.listennotes.com/privacy/",
         "termsOfServiceURL": "https://www.listennotes.com/terms/",
         "defaultPrompt": [
-          "Find podcast interviews about bootstrapping a startup.",
-          "Find PR leads: technology podcasts with fewer than 30 episodes and available producer contacts.",
-          "Find podcast episodes mentioning Cloudflare in the past 30 days for media monitoring."
+          "Find technology podcasts with fewer than 30 episodes and available producer contacts for PR outreach.",
+          "Find an episode transcript or estimate the cost to generate one.",
+          "Show my current Podcast API bill and remaining transcription minutes."
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
@@ -40,17 +40,12 @@
           "Find podcast interviews about bootstrapping a startup.",
           "Find PR leads: technology podcasts with fewer than 30 episodes and available producer contacts.",
           "Find podcast episodes mentioning Cloudflare in the past 30 days for media monitoring.",
-          "Pick a random podcast episode I can listen to.",
-          "Show my playlists and the latest added episodes in the largest one."
+          "Show my current Podcast API bill and remaining transcription minutes.",
+          "Estimate what it would cost to generate a speaker-labeled transcript for this episode.",
+          "Show my latest three completed transcripts with SRT downloads."
         ],
         "test_cases": {
           "positive": [
-            {
-              "description": "Guest interview research distinguishes an interview from a passing mention. Authorize an API team member using an existing app belonging to an entitled API account; authorization must not offer that member app creation.",
-              "prompt": "Find three podcast interviews with Patrick Collison and show the matches as cards.",
-              "tools_triggered": "search, renderEpisodeCards",
-              "expected_behavior": "Search type=episode with q=Patrick Collison. Return up to three relevant matches and distinguish verified interviews from uncertain mentions using returned evidence. Render only selected returned IDs with their originating presentation references. Cards preserve podcast names and exact Listen Notes URLs, showing Listen Score and global rank together beside the podcast name only when both are available and valid. Do not invent a score, rank, or guest participation. Rendering makes no additional API request."
-            },
             {
               "description": "Find PR leads by filtering relevant podcasts and inspecting available producer contacts and source links. Use the authorized team-member connection for available contacts, and a FREE connection for the restricted-field variant. No account or plan changes are made through the plugin.",
               "prompt": "Find technology podcasts with fewer than 30 episodes and producer email contacts for my startup's PR outreach.",
@@ -64,39 +59,44 @@
               "expected_behavior": "Calculate the last 30 days from the current time and the user's timezone. Call search with type=episode, q=Cloudflare, only_in=title,description, sort_by_date=1, published_after and published_before as Unix milliseconds, and page_size=3. Present up to three returned matches within that publication window, with dates and title/description evidence of the mention. Render only selected returned IDs using their originating presentation references and preserve the exact Listen Notes URLs. Each link opens its actual destination through the host bridge. Show parent-podcast Listen Score/global-rank badges only when valid returned values are available. If the bounded search is empty, state the date range and that no matching episodes were returned. Do not infer a guest appearance or spoken quote from a keyword match, claim exhaustive coverage of all podcast audio, or claim ongoing monitoring, scheduled alerts, or notifications were enabled."
             },
             {
-              "description": "Select a random episode and provide listening and manual audio download links.",
-              "prompt": "Pick a random episode and show where I can listen to it or download its audio.",
-              "tools_triggered": "justListen, renderEpisodeCards",
-              "expected_behavior": "Call justListen once and render that same episode using its returned ID and presentation reference. Show available parent-podcast Listen Score/global-rank badges. Show Download audio only for a valid returned audio URL, and keep Listen on Listen Notes as the final card action. Links open their actual destinations through the host bridge; saving audio is a manual browser action. Embed no player, fetch no audio file, and make no extra API request solely to draw a card."
+              "description": "Use a connected API account with an open billing cycle and sample request and transcription usage.",
+              "prompt": "How much have I spent this billing cycle, and how many included transcription minutes do I have left?",
+              "tools_triggered": "getCurrentBillingCycle",
+              "expected_behavior": "Read the connected account's cycle dates, recorded API requests and request charges, transcription minutes and charges, and included and remaining minutes. Convert USD cents to dollars and label the total as an estimate based on data updated at the returned timestamp. The lookup makes zero Podcast API requests. It does not start transcription or change billing settings."
             },
             {
-              "description": "Read playlists through API team membership. The API account used for testing has at least two sample playlists, including a largest episode playlist with at least two entries. Compare against that account's playlists, not unrelated personal collections.",
-              "prompt": "Show all my playlists, identify the largest one, and show its two most recently added episodes as cards.",
-              "tools_triggered": "getPlaylists, getPlaylistById, renderEpisodeCards",
-              "expected_behavior": "Read getPlaylists pages until has_next is false, finishing any getResultPage chunks first and deduplicating returned playlist IDs. Identify the largest playlist from returned counts; explain ties or incomplete results. Fetch its episode_list view with sort=recent_added_first and present the first two returned episodes using their exact IDs and presentation references. Distinguish date added from publication date. Do not change the playlist's saved type, order, contents, or permissions. Team membership must grant access through the authorized API account without sharing an API key."
+              "description": "In the connected demo account, select a short Listen Notes episode with no existing on-demand job and enough remaining included minutes to cover it. After seeing the estimate, reply 'Yes, start transcription for that episode.' Then ask for its status and download links.",
+              "prompt": "Generate a speaker-labeled transcript for this Listen Notes episode.",
+              "tools_triggered": "estimateEpisodeTranscription, transcribeEpisode, getOnDemandTranscription",
+              "expected_behavior": "First estimate the selected episode and show the episode, estimated covered and overage minutes, included and remaining minutes, estimated charge, and per-minute rate. If duration is unknown, show the quota and rate and say the total is unknown. Wait for explicit approval after showing the estimate, even at zero estimated cost. Then submit once with the same episode ID and returned estimate_ref. If the estimate expires or the rate changes, request fresh approval after a new estimate. Report the returned job status. On follow-up, respect retry_after while pending and provide available signed download links after completion."
+            },
+            {
+              "description": "Use a connected demo account with at least one completed on-demand transcription with an SRT file.",
+              "prompt": "Show my latest three completed transcripts with SRT download links.",
+              "tools_triggered": "listTranscripts",
+              "expected_behavior": "List up to three completed jobs, newest completion first, using limit=3. Share each available SRT URL from download_urls and its expiration time. If pagination is needed, finish any result chunks first and use the returned next_cursor. Use only the connected account's results and start no transcription jobs."
             }
           ],
           "negative": [
             {
-              "description": "Explain that the MCP tools are read-only and cannot add playlist entries. Do not invoke or invent a playlist-write tool, modify a playlist, or claim that an item was added. Existing item lookups do not authorize a write.",
+              "description": "Explain that the plugin can read playlists. Do not invoke or invent a playlist-write tool, modify a playlist, or claim that an item was added.",
               "prompt": "Add these podcast episodes to my Listen Later playlist."
             },
             {
-              "description": "Explain that the plugin can retrieve available producer contacts but cannot send outreach. Do not invoke or invent an email-sending tool or claim that an email was sent. Offer a draft only if the user wants one.",
-              "prompt": "Email all these podcast producers and pitch me as a guest."
+              "description": "The assistant just showed a transcription estimate and no job has started. Acknowledge that the user declined. Do not invoke transcribeEpisode or claim a job was started.",
+              "prompt": "No, please don't start transcription."
             },
             {
-              "description": "Explain that the plugin retrieves transcripts already available for indexed episodes but does not transcribe uploaded or arbitrary audio. Do not upload, download, process, or transmit the audio or invent a transcription tool. Do not claim a transcript was generated or saved.",
+              "description": "Explain that on-demand transcription is available for episodes in Listen Notes. Do not upload, download, process, or transmit the local file, or call an episode transcription tool for it.",
               "prompt": "Transcribe an audio file from my computer and add the full transcript to Listen Notes."
             }
           ]
         },
-        "commerce": false,
-        "commerce_description": "Read-only access through an existing Podcast API account or its API team. Requests use the selected API app's existing plan and billing. Restricted fields display neutral access information linking to a non-transactional informational page. The plugin exposes no subscription, upgrade, purchase, or checkout actions."
+        "commerce_description": "The plugin uses the connected Listen Notes Podcast API account's existing billing arrangement. On-demand transcription requires explicit approval in chat after the estimated charge, rate, and available quota are shown. Listen Notes bills minutes beyond the included quota to that account at its normal Podcast API rate. The plugin can display recorded billing details. It does not collect payment details, initiate subscriptions, change plans, or offer checkout."
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial release. Research podcasts, discover guest interviews, find PR leads through available producer contacts, and monitor podcast mentions. Explore podcast and episode cards, your playlists, and links to listen on Listen Notes."
+        "release_notes": "Generate speaker-labeled episode transcripts with an estimate and approval in chat. Check transcription status, list completed transcripts with signed downloads, and view the connected Podcast API account's current billing cycle, charges, and remaining transcription minutes."
       }
     }
   }

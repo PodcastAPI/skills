@@ -277,13 +277,16 @@ def validate_openai_plugin():
         width, height = struct.unpack('>II', data[16:24])
         assert width == height and 256 <= width <= 4096
     review = openai['review']
-    assert review['commerce'] is False
+    if 'commerce' in review:
+        assert isinstance(review['commerce'], bool)
+    assert review['commerce_description'].strip()
     assert len(review['test_cases']['positive']) == 5
     assert len(review['test_cases']['negative']) == 3
     expected_tools = {tool.strip() for case in review['test_cases']['positive']
                       for tool in case['tools_triggered'].split(',')}
-    assert {'search', 'renderPodcastCards', 'renderEpisodeCards', 'justListen',
-            'getPlaylists', 'getPlaylistById'} <= expected_tools
+    assert {'search', 'renderPodcastCards', 'renderEpisodeCards', 'getCurrentBillingCycle',
+            'estimateEpisodeTranscription', 'transcribeEpisode', 'getOnDemandTranscription',
+            'listTranscripts'} <= expected_tools
     for kind, cases in review['test_cases'].items():
         for case in cases:
             assert case['prompt'].strip() and case['description'].strip()
