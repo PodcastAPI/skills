@@ -1,6 +1,6 @@
 # Podcast Search by Listen Notes for Devin
 
-Find podcast episodes, research guest interviews, and discover potential PR leads using the Listen Notes podcast database. The plugin also supports on-demand searches for brand mentions and can retrieve transcripts when available.
+Find podcast episodes and guest interviews, discover PR leads, and monitor brand mentions with Listen Notes. You can also work with transcripts and view Podcast API billing in Devin.
 
 ## Install and connect
 
@@ -11,11 +11,19 @@ Find podcast episodes, research guest interviews, and discover potential PR lead
 
 The MCP connection is free. Lookup requests use the selected app's existing Podcast API permissions, quota, and billing. See [Podcast API access information](https://www.listennotes.com/api/mcp/access/).
 
+## Transcripts and billing
+
+Read a publisher-provided transcript when available with eligible PRO or ENTERPRISE API access. To generate a speaker-labeled transcript on demand, review the estimate, remaining included minutes, and rate, then approve in chat before the job starts. You can check job status, list completed transcripts, and download the available files.
+
+View current-cycle API request usage, transcription minutes, and estimated charges for the connected account.
+
 ## Try it
 
 - Find three podcast interviews with Patrick Collison and link to each episode.
 - Find podcasts about developer tools with fewer than 30 published episodes and list any available producer contacts.
 - Find episodes published in the last 30 days that mention Cloudflare in the title or description.
+- Estimate the cost to transcribe Listen Notes episode `dc09fd798802477b8dba0ca1e10134fa` and wait for my approval before starting.
+- Show my current Podcast API billing cycle, including request usage, transcription minutes, and estimated charges.
 
 ## Build from source
 

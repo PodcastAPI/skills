@@ -11,7 +11,7 @@
     {
       "name": "podcast-search-by-listen-notes",
       "source": "plugins/podcast-search-cursor",
-      "description": "Research podcasts, find PR leads, and monitor mentions with Listen Notes."
+      "description": "Research podcasts, find PR leads, monitor mentions, transcribe episodes on demand, and view Podcast API billing."
     }
   ]
 }

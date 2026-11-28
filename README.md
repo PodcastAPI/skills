@@ -87,7 +87,7 @@ agy
 
 Sign in to Antigravity if prompted. Run `/mcp`, select `podcast-api-skills_ListenNotes`, and choose **Authenticate**. In the browser, sign in to Listen Notes, select a Podcast API app, and approve the connection. Paste the authorization code from the Antigravity callback page into the waiting terminal prompt. Once connected, ask a podcast research question in the normal prompt.
 
-The native [Podcast Search by Listen Notes plugin](plugins/podcast-search-antigravity/README.md) bundles the research skill and MCP connection for Antigravity.
+The native Antigravity plugin bundles the skill and MCP connection for podcast research, on-demand transcription, and current-cycle API billing. [Antigravity plugin documentation](plugins/podcast-search-antigravity/README.md)
 
 **Gemini CLI:** Start or restart Gemini CLI. Run `/mcp auth ListenNotes` if prompted to authenticate, and check the connection with `/mcp list`. Google no longer supports Gemini CLI's Google sign-in for individual consumer accounts; see [Google's account deprecation notice](https://developers.google.com/gemini-code-assist/docs/deprecations/code-assist-individuals) for supported alternatives.
 
@@ -154,7 +154,7 @@ The developer plugin's marketplace entry includes only `skills/podcast-api`; it 
 
 ### Cursor plugin
 
-**Podcast Search by Listen Notes** combines the research skill with the hosted OAuth MCP connection. Install it from a Cursor marketplace and connect the Listen Notes server when prompted. See the [Cursor plugin documentation](plugins/podcast-search-cursor/README.md) for account requirements, examples, and local testing.
+**Podcast Search by Listen Notes** combines the research skill with the hosted OAuth MCP connection for podcast research, on-demand transcription, and current-cycle API billing. Install it from a Cursor marketplace and connect the Listen Notes server when prompted. [Cursor plugin documentation](plugins/podcast-search-cursor/README.md)
 
 To build the Cursor package and refresh its bundled skill:
 
@@ -166,7 +166,7 @@ The root `.cursor-plugin/marketplace.json` lists the Cursor plugin. Commit the r
 
 ### Devin plugin
 
-**Podcast Search by Listen Notes** bundles the research skill and the hosted OAuth MCP connection for Devin Cloud and the Devin CLI. See the [Devin plugin documentation](plugins/podcast-search-devin/README.md) for installation and account setup.
+**Podcast Search by Listen Notes** brings podcast research, on-demand transcription, and current-cycle API billing to Devin Cloud and the Devin CLI through the hosted OAuth MCP connection. [Devin plugin documentation](plugins/podcast-search-devin/README.md)
 
 Build the uploadable ZIP and refresh the bundled skill with `python scripts/build_plugin.py --target devin`.
 

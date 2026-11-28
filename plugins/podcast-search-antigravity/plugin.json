@@ -2,13 +2,13 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "listen-notes-podcast-search",
   "displayName": "Podcast Search by Listen Notes",
-  "version": "1.0.0",
-  "description": "Discover podcasts and interviews, find available producer contacts, and research mentions with Listen Notes.",
+  "version": "1.1.0",
+  "description": "Research podcasts, find PR leads, monitor mentions, transcribe episodes on demand, and view Podcast API billing.",
   "logo": "assets/logo.png",
   "suggestedPrompts": [
-    "Find podcast interviews about bootstrapping a startup.",
     "Find technology podcasts with fewer than 30 episodes and available producer contacts.",
-    "Find podcast episodes mentioning Cloudflare in the past 30 days."
+    "Find podcast episodes mentioning Cloudflare in the past 30 days.",
+    "Estimate the cost to transcribe Listen Notes episode dc09fd798802477b8dba0ca1e10134fa and wait for my approval before starting."
   ],
   "author": {
     "name": "Listen Notes, Inc.",
@@ -17,5 +17,5 @@
   "homepage": "https://www.listennotes.com/api/mcp/",
   "repository": "https://github.com/PodcastAPI/skills",
   "license": "MIT",
-  "keywords": ["podcasts", "podcast-search", "research", "media-monitoring", "public-relations"]
+  "keywords": ["podcasts", "podcast-search", "research", "media-monitoring", "public-relations", "transcription"]
 }
