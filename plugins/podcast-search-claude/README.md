@@ -58,6 +58,12 @@ The plugin connects to Listen Notes; it does not run a local server or require c
 
 [Website](https://www.listennotes.com/api/mcp/) · [Support](https://www.listennotes.com/contact/) · [Privacy Policy](https://www.listennotes.com/privacy/) · [Terms of Service](https://www.listennotes.com/terms/)
 
+### Producer contact information
+
+Producer email addresses come from contact fields in public podcast RSS feeds, including `itunes:email`. Where the EU GDPR applies, Listen Notes relies on its legitimate interests under Article 6(1)(f) to index these addresses and make them available to eligible users for podcast-related inquiries such as guest appearances and sponsorships.
+
+To object to this use or request removal, email [hello@listennotes.com](mailto:hello@listennotes.com). Include the Listen Notes URL for the podcast if you have it. Publishers can also remove the address from their feed. Listen Notes picks up the change during regular feed updates. [Removal instructions](https://www.listennotes.help/article/33-how-to-remove-my-personal-information-from-listen-notes)
+
 ## Build from source
 
 From the repository root:
