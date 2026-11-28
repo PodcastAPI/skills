@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.listennotes/mcp",
   "title": "Podcast Search by Listen Notes",
-  "description": "Official podcast search, interview research, PR leads, and media monitoring from Listen Notes.",
-  "version": "1.0.1",
+  "description": "Podcast search, PR leads, media monitoring, and on-demand speaker-labeled transcription.",
+  "version": "1.0.2",
   "repository": {
     "url": "https://github.com/PodcastAPI/skills",
     "source": "github"
@@ -43,7 +43,7 @@
         "scopes": ["listenapi:read"]
       },
       "requirements": "Connect a Listen Notes account with Podcast API access directly or through an API team. Requests use the selected API app and its account's existing permissions, quota, and billing. The MCP service is free.",
-      "capabilities": ["podcast research", "interview search", "PR lead discovery", "on-demand media monitoring", "playlist reads"]
+      "capabilities": ["podcast research", "interview search", "PR lead discovery", "on-demand media monitoring", "on-demand speaker-labeled transcription", "playlist reads"]
     }
   }
 }
