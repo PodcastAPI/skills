@@ -2,7 +2,7 @@
 
 **PR leads & media monitoring**
 
-Research podcasts, discover guest interviews, find available producer contacts for PR outreach planning, and check recent podcast mentions of your brand, company, or competitors. Published by **Listen Notes, Inc.** Contact: [hello@listennotes.com](mailto:hello@listennotes.com).
+Research podcasts, discover guest interviews, find available producer contacts for PR outreach planning, and check recent podcast mentions of your brand, company, or competitors. You can also transcribe episodes on demand and check your Podcast API billing in Claude. Published by **Listen Notes, Inc.** Contact [hello@listennotes.com](mailto:hello@listennotes.com).
 
 ## What you can do
 
@@ -11,7 +11,10 @@ Research podcasts, discover guest interviews, find available producer contacts f
 - Monitor media mentions with on-demand searches of episode titles and descriptions, filtered by publication date. Results include dates and source links; the plugin does not schedule alerts.
 - View podcast cards with artwork, publisher details, episode counts, available Listen Score and global-rank badges, and Web, RSS, Apple Podcasts, and Email buttons. Email opens a contact dialog with a copy action.
 - View episode cards with publication dates, duration, listening links, and manual audio download links when available. Audio opens externally for you to save in your browser.
-- Read accessible playlists, explore recommendations, and retrieve transcripts already available for indexed episodes.
+- Read accessible playlists and explore recommendations.
+- Read publisher-provided episode transcripts when available with PRO or ENTERPRISE API access. Generate a speaker-labeled transcript on demand if you need a new one. Claude shows the remaining included minutes, the rate, and the estimated charge when available, then asks for approval before it starts the job.
+- Check transcription status, list completed transcripts for your API account, and get download links for available TXT, SRT, VTT, and word-level JSON files.
+- View your connected API account’s current billing cycle, including API request usage and charges, transcription usage and charges, and the estimated total. The billing lookup uses no Podcast API requests.
 
 Cards appear when the connected Claude client supports MCP Apps. Text and exact Listen Notes links remain available when a card cannot be displayed. Drawing cards from cached results makes no additional Podcast API request.
 
@@ -47,6 +50,8 @@ Use `/mcp` to check the Listen Notes connection and complete OAuth when needed. 
 - "Find three podcast interviews with Patrick Collison and show the matches as cards."
 - "Pick a random episode and show where I can listen to it or download its audio."
 - "Show my playlists and the two most recently added episodes in the largest one."
+- "Find the transcript for this episode and summarize it. If you need to generate a transcript, show me the estimate and wait for my approval."
+- "Show my current Podcast API billing cycle, including API requests, transcription minutes, and estimated charges."
 
 ## API access and data handling
 

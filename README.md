@@ -126,7 +126,7 @@ See the official [Codex Agent Skills documentation](https://developers.openai.co
 
 ### Claude plugins
 
-**Podcast Search by Listen Notes** combines the research skill with the hosted OAuth MCP connection. In Claude.ai or Claude Desktop, open **Customize → Plugins → Add → Add marketplace**, enter `https://github.com/PodcastAPI/skills`, and add the research plugin. Open its **Connectors** tab to add or connect Listen Notes, then complete OAuth. A packaged ZIP can also be installed with **Add → Upload plugin**. Installation does not authorize an account; reuse an existing working connector for the same server URL.
+**Podcast Search by Listen Notes** combines the research skill with the hosted OAuth MCP connection for podcast research, on-demand transcription, and current-cycle API billing. In Claude.ai or Claude Desktop, open **Customize → Plugins → Add → Add marketplace**, enter `https://github.com/PodcastAPI/skills`, and add the research plugin. Open its **Connectors** tab to add or connect Listen Notes, then complete OAuth. A packaged ZIP can also be installed with **Add → Upload plugin**. Installation does not authorize an account; reuse an existing working connector for the same server URL.
 
 For Claude Code:
 
