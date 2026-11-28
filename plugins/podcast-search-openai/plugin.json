@@ -17,7 +17,7 @@
       "interface": {
         "displayName": "Podcast Search by Listen Notes",
         "shortDescription": "PR leads & media monitoring",
-        "longDescription": "Podcast research, PR lead discovery, and media monitoring for communications teams, marketers, founders, and researchers. Search podcasts, episodes, and guest interviews by topic, person, brand, or keyword. Filter results by publication date, language, genre, or episode count.\n\nFind PR leads with show details, available Listen Score and global-rank badges, and available producer email addresses. Check podcast episode titles and descriptions for recent mentions of your brand, company, competitors, or spokespeople. Review matching episodes with publication dates and source links.\n\nRead available publisher-provided transcripts with an eligible API plan. If an episode has no available transcript, generate a speaker-labeled transcript on demand. Before starting, the plugin shows the estimated charge, per-minute rate, and included and remaining minutes, then waits for your approval in chat. Usage beyond the included minutes is billed to your connected Podcast API account. Check status, summarize the transcript, or download available TXT, SRT, VTT, and word-level JSON files.\n\nConnect your Listen Notes account and select a Podcast API app. Check the account's current billing cycle, recorded request and transcription charges, remaining transcription minutes, and estimated total. Account owners can create an API app during authorization. Team members select an existing app.\n\nExplore podcast and episode cards, source links, available audio downloads, and accessible playlists. Restricted Email and RSS buttons explain the required access.",
+        "longDescription": "Podcast research, PR lead discovery, and media monitoring for communications teams, marketers, founders, and researchers. Search podcasts, episodes, and guest interviews by topic, person, brand, or keyword. Filter results by publication date, language, genre, or episode count.\n\nFind PR leads with show details, available Listen Score and global-rank badges, and available producer email addresses. Check podcast episode titles and descriptions for recent mentions of your brand, company, competitors, or spokespeople. Review matching episodes with publication dates and source links.\n\nRead publisher-provided transcripts when available to your connected account. If an episode has no available transcript, you can generate a speaker-labeled transcript on demand. Review the transcription estimate in chat and approve it before transcription starts. Check status, summarize the transcript, or download available TXT, SRT, VTT, and word-level JSON files.\n\nConnect your Listen Notes account and select a Podcast API app to see your current billing cycle, API request usage, and transcription minutes. Account owners can create an API app during authorization. Team members select an existing app.\n\nExplore podcast and episode cards, source links, available audio downloads, and accessible playlists. Restricted Email and RSS buttons explain the required access.",
         "developerName": "Listen Notes, Inc.",
         "category": "Business & Operations",
         "capabilities": ["Search", "Read", "Transcribe", "Interactive"],
@@ -27,8 +27,8 @@
         "termsOfServiceURL": "https://www.listennotes.com/terms/",
         "defaultPrompt": [
           "Find technology podcasts with fewer than 30 episodes and available producer contacts for PR outreach.",
-          "Find an episode transcript or estimate the cost to generate one.",
-          "Show my current Podcast API bill and remaining transcription minutes."
+          "Find a transcript for this episode, or show me a transcription estimate.",
+          "Show my current Podcast API billing summary and remaining transcription minutes."
         ],
         "logo": "./assets/logo.png",
         "composerIcon": "./assets/logo.png",
@@ -96,7 +96,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "Generate speaker-labeled episode transcripts with an estimate and approval in chat. Check transcription status, list completed transcripts with signed downloads, and view the connected Podcast API account's current billing cycle, charges, and remaining transcription minutes."
+        "release_notes": "Generate speaker-labeled episode transcripts with an estimate and approval in chat. Check transcription status, list completed transcripts with signed downloads, and view the connected Podcast API account's billing summary and remaining transcription minutes."
       }
     }
   }
