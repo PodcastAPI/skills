@@ -203,6 +203,47 @@ def validate_devin_plugin():
     assert not any((source / filename).exists() for filename in ('plugin.json', '.mcp.json', 'mcp.json', 'mcp_config.json'))
 
 
+def validate_hermes_plugin():
+    source = ROOT / 'plugins/podcast-search-hermes'
+    plugin = load_json('plugins/podcast-search-hermes/plugin.json')
+    assert plugin['$schema'] == 'https://agent-plugins.org/schemas/1.0.0/plugin.schema.json'
+    assert plugin['name'] == 'listennotes-podcast-search'
+    assert re.fullmatch(r'\d+\.\d+\.\d+', plugin['version'])
+    assert plugin['author']['name'] == PUBLISHER and plugin['author']['email'] == CONTACT
+    assert plugin['homepage'] == 'https://www.listennotes.com/api/mcp/'
+    assert plugin['repository'] == 'https://github.com/PodcastAPI/skills'
+    assert plugin['license'] == 'MIT'
+    assert plugin['extensions'] == {
+        'com.nousresearch.hermes': {'servers': {'listen_notes': {'trust': 'untrusted'}}},
+    }
+    assert load_json('plugins/podcast-search-hermes/mcp.json') == {
+        '$schema': 'https://agent-plugins.org/schemas/1.0.0/mcp.schema.json',
+        'mcpServers': {'listen_notes': {
+            'type': 'streamable-http', 'url': 'https://mcp.listennotes.com/mcp/',
+        }},
+    }
+    # Native OAuth overrides replace the package's trust policy. Check the
+    # documented config too, so following setup cannot silently remove the gate.
+    readme = (source / 'README.md').read_text()
+    configs = re.findall(r'```yaml\n(.*?)```', readme, flags=re.DOTALL)
+    assert len(configs) == 1
+    config = yaml.safe_load(configs[0])
+    assert config == {'mcp_servers': {'listen_notes': {
+        'url': 'https://mcp.listennotes.com/mcp/', 'auth': 'oauth',
+        'oauth': {'scope': 'listenapi:read'}, 'trust': 'untrusted',
+    }}}
+    assert skill_files(source / 'skills/podcast-mcp') == skill_files(ROOT / 'skills/podcast-mcp'), (
+        'Run the Hermes build to refresh its skill.')
+    assert {path.name for path in (source / 'skills').iterdir()} == {'podcast-mcp'}
+    assert (source / 'LICENSE').read_bytes() == (ROOT / 'LICENSE').read_bytes()
+    for filename in ('logo.png', 'logo-dark.png'):
+        assert (source / 'assets' / filename).read_bytes() == (
+            ROOT / 'plugins/podcast-search-openai/assets' / filename).read_bytes()
+    for path in source.rglob('*'):
+        assert not path.is_symlink() and path.resolve().is_relative_to(source.resolve())
+        assert path.suffix not in {'.py', '.pyc', '.sh', '.js'}, 'The Hermes package is configuration and skills only.'
+
+
 def validate_openai_marketplace():
     marketplace = load_json('.agents/plugins/marketplace.json')
     assert marketplace['name'] == 'podcastapi'
@@ -313,6 +354,7 @@ if __name__ == "__main__":
     validate_cursor_plugin()
     validate_antigravity_plugin()
     validate_devin_plugin()
+    validate_hermes_plugin()
     validate_openai_marketplace()
     validate_cases()
     validate_openai_plugin()

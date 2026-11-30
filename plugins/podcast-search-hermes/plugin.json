@@ -1,0 +1,24 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "listennotes-podcast-search",
+  "version": "1.0.0",
+  "description": "Research podcasts and interviews, find PR leads, monitor mentions, and create speaker-labeled episode transcripts with Listen Notes.",
+  "author": {
+    "name": "Listen Notes, Inc.",
+    "email": "hello@listennotes.com",
+    "url": "https://www.listennotes.com/"
+  },
+  "homepage": "https://www.listennotes.com/api/mcp/",
+  "repository": "https://github.com/PodcastAPI/skills",
+  "license": "MIT",
+  "keywords": ["podcasts", "podcast-search", "interviews", "research", "public-relations", "media-monitoring", "transcription"],
+  "extensions": {
+    "com.nousresearch.hermes": {
+      "servers": {
+        "listen_notes": {
+          "trust": "untrusted"
+        }
+      }
+    }
+  }
+}

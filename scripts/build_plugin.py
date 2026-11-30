@@ -13,6 +13,7 @@ TARGETS = {
     'cursor': ('podcast-search-cursor', '.cursor-plugin/plugin.json', 'mcp.json'),
     'antigravity': ('podcast-search-antigravity', 'plugin.json', 'mcp_config.json'),
     'devin': ('podcast-search-devin', '.devin-plugin/plugin.json', None),
+    'hermes': ('podcast-search-hermes', 'plugin.json', 'mcp.json'),
 }
 
 
@@ -86,7 +87,8 @@ def build(output_dir, target='openai'):
         for relative in skill_files(package_path(source, prefix)):
             files[directory / relative] = prefix + '/' + relative.as_posix()
     output_dir.mkdir(parents=True, exist_ok=True)
-    archive = output_dir / f'{name}-{version}.zip'
+    archive_name = f'{name}-hermes' if target == 'hermes' else name
+    archive = output_dir / f'{archive_name}-{version}.zip'
     with zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as bundle:
         for path, destination in sorted(files.items(), key=lambda item: item[1]):
             # Stable contents and timestamps make a reviewed build reproducible.

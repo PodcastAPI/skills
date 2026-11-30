@@ -47,6 +47,7 @@ jobs:
           python scripts/build_plugin.py --target cursor
           python scripts/build_plugin.py --target antigravity
           python scripts/build_plugin.py --target devin
+          python scripts/build_plugin.py --target hermes
 
       - name: Validate Claude plugin and marketplace
         run: |

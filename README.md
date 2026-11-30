@@ -43,7 +43,7 @@ See [VS Code's MCP setup documentation](https://code.visualstudio.com/docs/agent
 
 ### Availability and limits
 
-Producer email fields and full transcript retrieval require eligible PRO or ENTERPRISE API access. Contacts and transcripts may be unavailable for individual results. MCP does not generate new transcripts, send outreach emails, or schedule monitoring; arrange recurring searches in your AI client or another service. Playlist tools provide read access.
+Producer email fields and publisher-provided transcript retrieval require eligible PRO or ENTERPRISE API access. Contacts and transcripts may be unavailable for individual results. On-demand transcription requires an estimate and explicit approval and can incur charges under the connected API account's billing. MCP does not send outreach emails or schedule monitoring; arrange recurring searches in your AI client or another service. Playlist tools provide read access.
 
 The [MCP Registry metadata](registry/server.json) describes the hosted server, repository, publisher, setup documentation, and theme-specific logos for compatible discovery catalogs.
 
@@ -163,6 +163,16 @@ python scripts/build_plugin.py --target cursor
 ```
 
 The root `.cursor-plugin/marketplace.json` lists the Cursor plugin. Commit the refreshed skill files with changes to `skills/podcast-mcp` so GitHub imports receive the updated skill.
+
+### Hermes plugin
+
+**Podcast Search by Listen Notes** bundles the research skill and hosted MCP connection for Hermes Agent. It supports podcast research, on-demand transcription after an approved estimate, and current-cycle API billing. Install the plugin from this repository, add the native OAuth configuration, and sign in with `hermes mcp login listen_notes`. The [Hermes plugin documentation](plugins/podcast-search-hermes/README.md) includes the installation command, required configuration, permissions, costs, and data handling.
+
+To build the Hermes package and refresh its bundled skill:
+
+```bash
+python scripts/build_plugin.py --target hermes
+```
 
 ### Devin plugin
 
