@@ -18,7 +18,8 @@ Use the live [OpenAPI document](https://listen-api.listennotes.com/api/v2/openap
 - `200` / `201`: parse the documented JSON body and optionally capture usage headers. Playlist creation and new/restored items return `201`; an already-present item returns `200`.
 - `202`: the transcription request is queued or processing. Use the polling endpoint to follow its status.
 - `400`: reject or correct invalid application inputs; do not retry unchanged requests.
-- `401`: inspect the safe upstream error message. It can indicate invalid credentials, inaccessible private content, or a plan restriction; do not report every `401` as a bad key.
+- `401`: inspect the safe upstream error message. It can indicate invalid credentials, inaccessible private content, a plan restriction, or a FREE transcription-credit billing hold; do not report every `401` as a bad key. A billing hold requires updating the payment method and completing the catch-up payment in Billing.
+- `402`: transcription requires a payment method or remaining prepaid credit, or older FREE billing remains unsettled. Direct the user to Billing rather than retrying the order automatically.
 - `403`: surface the ownership or permission failure. Playlist writes require ownership by the admin API account, even if the playlist can be read.
 - `404`: return a domain-appropriate not-found result when documented for the operation.
 - `429`: stop immediate retries, respect application retry policy, and surface quota or rate-limit context safely.

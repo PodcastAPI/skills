@@ -21,11 +21,13 @@ Source: [transcript tutorial](https://www.listennotes.help/article/35-how-to-get
 
 ### On-demand transcription
 
-If an episode has no existing transcript, use its Listen Notes episode ID to generate one. Transcription is available on FREE, PRO, and ENTERPRISE. Enable Transcription in the API dashboard and add a payment method or use an eligible invoicing arrangement. Use direct HTTP requests from your backend for these operations.
+If an episode has no existing transcript, use its Listen Notes episode ID to order transcription. Transcription is available on FREE, PRO, and ENTERPRISE. Enable Transcription in the API dashboard and use a payment method, remaining prepaid FREE-plan credit, or an eligible paid-plan invoicing arrangement. Use direct HTTP requests from your backend for these operations.
+
+On FREE, adding or updating a payment method buys $5 of non-refundable transcription credit (or more to cover unpaid fees). We auto-reload $5 when your balance falls below $0 after a transcription completes. See the [billing FAQ](billing-faq.md).
 
 1. **Estimate** with `GET /episodes/{id}/transcript/estimate`. The estimate uses episode duration metadata and can be `null` when duration is unavailable. It does not reserve included minutes.
 2. **Request** with `POST /episodes/{id}/transcript`. HTTP `202` means queued or processing. HTTP `200` means a completed transcript already exists for your API account. Repeating a pending or completed request for the same episode and account reuses it without another transcription charge.
-3. **Poll** with `GET /episodes/{id}/transcript`. Follow `Retry-After` while pending. A completed job returns signed links in `download_urls` for TXT, SRT, VTT, and word-level JSON. A failed job returns `error.code`.
+3. **Poll** with `GET /episodes/{id}/transcript`. Follow `Retry-After` while pending. A completed transcription returns signed links in `download_urls` for TXT, SRT, VTT, and word-level JSON. A failed transcription returns `error.code`.
 4. **List** completed transcripts with `GET /transcripts`. Each item includes signed links for the available formats in `download_urls` and their expiry in `download_url_expired_date`. Pass `next_cursor` into `cursor` for more results. To refresh links for one episode, use the item's `episode_id` with `GET /episodes/{id}/transcript`.
 
 For example, estimate transcription from the backend with an existing `EPISODE_ID`:
