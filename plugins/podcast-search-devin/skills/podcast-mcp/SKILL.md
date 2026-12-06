@@ -1,6 +1,6 @@
 ---
 name: podcast-mcp
-description: Research podcasts, find PR leads, monitor podcast mentions, and work with episode transcripts using the Listen Notes MCP server. Use for interviews, recommendations, playlist reads, publisher-provided transcripts, on-demand transcription, and Podcast API billing, even when Listen Notes is not named. For building REST or SDK integrations, use podcast-api instead.
+description: Research podcasts, find PR leads, monitor podcast mentions, and manage playlists using the Listen Notes MCP server. Use for interviews, recommendations, playlist management, publisher-provided transcripts, on-demand transcription, and Podcast API billing, even when Listen Notes is not named. For building REST or SDK integrations, use podcast-api instead.
 metadata:
   author: "Listen Notes, Inc."
   contact: "hello@listennotes.com"
@@ -30,6 +30,12 @@ Use the connected Listen Notes MCP tools for podcast research, PR lead discovery
 - **Time ranges:** calculate relative dates from the current date and user's timezone. Use Unix milliseconds for publication filters and distinguish publication date from recording date.
 
 Ask only for missing information that changes the search. Start with a small relevant result set; fetch selected details only when needed to answer the request.
+
+## Manage playlists
+
+- When the connected MCP server exposes playlist write tools, use them for playlists owned by the connected API account. If the client requests playlist-write permission, complete its OAuth flow.
+- Use `createPlaylist` and `updatePlaylist` for playlist metadata. Use `addPlaylistItem` to save a podcast or episode by its Listen Notes ID. Use the returned integer playlist-item ID for `updatePlaylistItemNotes` and `deletePlaylistItem`. Confirm that the target matches the user's request before changing it.
+- For permanent playlist deletion, call `previewPlaylistDeletion` first. Show the playlist name and exact item count, explain that the playlist, all saved items, and their notes will be permanently deleted, and ask for an explicit yes. After the user says yes, pass the same playlist ID, item count, and reference to `deletePlaylist`. Show a fresh preview and ask again if it expires or the playlist changes.
 
 ## Work with transcripts
 
@@ -62,7 +68,7 @@ Ask only for missing information that changes the search. Start with a small rel
 - Rendering uses cached results and makes no additional Podcast API request. If a reference is missing, expired, or unavailable, present the existing text and Listen Notes links. Do not repeat a billable lookup solely to fill a card or draw its artwork.
 - Both card types show Listen Score and global rank beside the podcast name only when the server supplies valid values. Do not invent missing scores or treat them as episode-specific rankings.
 - Podcast cards expose available source links and an email dialog. Restricted Email/RSS buttons explain their PRO/ENTERPRISE API access requirements and link to [API access information](https://www.listennotes.com/api/mcp/access/), without revealing restricted values or promoting an upgrade. Entitled fields can still be missing from a source.
-- Episode cards provide Download audio when a valid audio URL is available and keep Listen on Listen Notes as the final action. The download link opens the returned audio URL for the user to save manually in their browser. Do not promise inline playback, automatic downloads, in-chat transcript display, playlist writes, or fetch-more/similar-item buttons.
+- Episode cards provide Download audio when a valid audio URL is available and keep Listen on Listen Notes as the final action. The download link opens the returned audio URL for the user to save manually in their browser. Do not promise inline playback, automatic downloads, in-chat transcript display, or fetch-more/similar-item buttons.
 - Let the cards carry the selected result list. Add useful explanation and evidence without repeating every card's metadata in prose. Text-only clients still receive source links and can complete research without cards.
 
-Use on-demand transcription for Listen Notes episode IDs. Keep API implementation tasks, including playlist writes and webhook setup, in the separate `podcast-api` workflow. For support, contact [hello@listennotes.com](mailto:hello@listennotes.com).
+Use on-demand transcription for Listen Notes episode IDs. For implementing REST or SDK integrations in code, use the separate `podcast-api` workflow. For support, contact [hello@listennotes.com](mailto:hello@listennotes.com).

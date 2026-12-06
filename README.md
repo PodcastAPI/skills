@@ -43,7 +43,9 @@ See [VS Code's MCP setup documentation](https://code.visualstudio.com/docs/agent
 
 ### Availability and limits
 
-Producer email fields and publisher-provided transcript retrieval require eligible PRO or ENTERPRISE API access. Contacts and transcripts may be unavailable for individual results. On-demand transcription requires an estimate and explicit approval and can incur charges under the connected API account's billing. MCP does not send outreach emails or schedule monitoring; arrange recurring searches in your AI client or another service. Playlist tools provide read access.
+Producer email fields and publisher-provided transcript retrieval require eligible PRO or ENTERPRISE API access. Contacts and transcripts may be unavailable for individual results. On-demand transcription requires an estimate and explicit approval and can incur charges under the connected API account's billing. Send outreach through your email client and arrange recurring searches in your AI client or another service.
+
+With playlist-write permission and a client that exposes the tools, you can manage playlists owned by your API account. Before permanent deletion, your assistant shows the current item count and asks you to confirm.
 
 The [MCP Registry metadata](registry/server.json) describes the hosted server, repository, publisher, setup documentation, and theme-specific logos for compatible discovery catalogs.
 
@@ -56,7 +58,7 @@ The [MCP Registry metadata](registry/server.json) describes the hosted server, r
 
 The research skill requires a connected Listen Notes MCP server. Supported MCP Apps clients can display podcast and episode cards with available source/contact links, Listen Notes listening links, and manual audio download links when the server exposes the card tools. Other clients retain text and source links. See [connection instructions](skills/podcast-mcp/references/connection.md).
 
-The developer skill covers endpoint and SDK selection, secure credentials, pagination, mock testing, and API or billing documentation. It also covers using playlists as a headless CMS: create collections, add curator notes, edit entries, and permanently delete collections after confirmation in the application's UI. The MCP server supports playlist reads, not writes.
+The developer skill covers endpoint and SDK selection, secure credentials, pagination, mock testing, and API or billing documentation. It also covers using playlists as a headless CMS: create collections, add curator notes, edit entries, and permanently delete collections after confirmation in the application's UI.
 
 ## Install
 

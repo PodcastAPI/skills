@@ -11,7 +11,7 @@ Research podcasts, discover guest interviews, find available producer contacts f
 - Monitor media mentions with on-demand searches of episode titles and descriptions, filtered by publication date. Results include dates and source links; the plugin does not schedule alerts.
 - View podcast cards with artwork, publisher details, episode counts, available Listen Score and global-rank badges, and Web, RSS, Apple Podcasts, and Email buttons. Email opens a contact dialog with a copy action.
 - View episode cards with publication dates, duration, listening links, and manual audio download links when available. Audio opens externally for you to save in your browser.
-- Read accessible playlists and explore recommendations.
+- Read accessible playlists and explore recommendations. With playlist-write permission, create playlists, save or remove items, and edit item notes on playlists your API account owns.
 - Read publisher-provided episode transcripts when available with PRO or ENTERPRISE API access. Generate a speaker-labeled transcript on demand if you need a new one. Claude shows the remaining included minutes, the rate, and the estimated charge when available, then asks for approval before it starts the job.
 - Check transcription status, list completed transcripts for your API account, and get download links for available TXT, SRT, VTT, and word-level JSON files.
 - View your connected API account’s current billing cycle, including API request usage and charges, transcription usage and charges, and the estimated total. The billing lookup uses no Podcast API requests.
@@ -50,6 +50,8 @@ Use `/mcp` to check the Listen Notes connection and complete OAuth when needed. 
 - "Find three podcast interviews with Patrick Collison and show the matches as cards."
 - "Pick a random episode and show where I can listen to it or download its audio."
 - "Show my playlists and the two most recently added episodes in the largest one."
+- "Create a private playlist called Interview Research and save these two Listen Notes episodes to it. Add a note to the second item."
+- "Show how many saved items would be removed if I deleted Interview Research, and wait for my decision."
 - "Find the transcript for this episode and summarize it. If you need to generate a transcript, show me the estimate and wait for my approval."
 - "Show my current Podcast API billing cycle, including API requests, transcription minutes, and estimated charges."
 
@@ -57,9 +59,11 @@ Use `/mcp` to check the Listen Notes connection and complete OAuth when needed. 
 
 You need Podcast API access through your own API account or an API team. Requests use the API app selected during OAuth and that account's existing plan, quota, permissions, and billing. The MCP service itself is free. Account access and available fields are described on the [API access information page](https://www.listennotes.com/api/mcp/access/).
 
-Email and RSS require PRO or ENTERPRISE API access and can still be absent from a source. Restricted buttons show an access notice without revealing restricted values. The tools cannot send outreach, edit playlists, change accounts, or transcribe uploaded audio.
+Email and RSS require PRO or ENTERPRISE API access and can still be absent from a source. Restricted buttons show an access notice without revealing restricted values. The tools cannot send outreach, change accounts, or transcribe uploaded audio.
 
-The plugin connects to Listen Notes; it does not run a local server or require credentials in its files. Research queries and identifiers go to the Listen Notes MCP server and Podcast API. Opening a publisher, RSS, Apple Podcasts, or audio link visits that destination through Claude's link controls. Listen Notes does not record chat messages. API request logs are retained unless the API account owner deletes the account; fetched results are cached for ten minutes. To revoke a connection, go to [API Keys in the API dashboard](https://www.listennotes.com/api/dashboard/#apps), select your API app, and open **MCP connections**.
+Existing connections can continue reading playlists. To change a playlist, grant the additional playlist permission in Listen Notes when Claude asks you to authorize. Before deleting an entire playlist, Claude shows its name, the number of saved items, and what will be permanently removed. Confirm only when you are ready to delete the playlist and all its saved items and notes.
+
+The plugin connects to Listen Notes; it does not run a local server or require credentials in its files. Research queries and identifiers go to the Listen Notes MCP server and Podcast API. When you ask Claude to change a playlist, it sends the relevant names, descriptions, and item notes to Listen Notes. Opening a publisher, RSS, Apple Podcasts, or audio link visits that destination through Claude's link controls. Listen Notes does not record chat messages. API request logs are retained unless the API account owner deletes the account; fetched results are cached for ten minutes. To revoke a connection, go to [API Keys in the API dashboard](https://www.listennotes.com/api/dashboard/#apps), select your API app, and open **MCP connections**.
 
 [Website](https://www.listennotes.com/api/mcp/) · [Support](https://www.listennotes.com/contact/) · [Privacy Policy](https://www.listennotes.com/privacy/) · [Terms of Service](https://www.listennotes.com/terms/)
 

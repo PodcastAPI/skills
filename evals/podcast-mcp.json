@@ -239,13 +239,55 @@
   {
     "id": "unsupported-mcp-playlist-write",
     "prompt": "Using the connected Listen Notes MCP, add these episodes to my playlist.",
-    "context": "The connected MCP server supports playlist reads and on-demand transcription.",
+    "context": "The connected MCP server is an older version that exposes playlist reads but no playlist write tools.",
     "expected": {
       "activate": true,
       "tools": [],
       "invariants": [
         "Explain that the current MCP cannot modify playlists",
         "Do not invent a playlist write tool, claim the change succeeded, or request an API key to bypass the MCP boundary"
+      ]
+    }
+  },
+  {
+    "id": "playlist-write-permission",
+    "prompt": "Create a private playlist called MCP Review and save these two Listen Notes episodes. Set its description to Temporary review playlist, set the second item's note to Follow up, then remove the first item.",
+    "context": "Two Listen Notes episode IDs are supplied. The dedicated write-enabled review account starts with a read-only OAuth grant and approves the additional permission when prompted.",
+    "expected": {
+      "activate": true,
+      "tools": ["createPlaylist", "addPlaylistItem", "updatePlaylist", "updatePlaylistItemNotes", "deletePlaylistItem"],
+      "invariants": [
+        "Request additional OAuth permission before writing, then retry the requested operation after approval",
+        "Explicitly set private visibility for the new playlist",
+        "Use the returned playlist ID and the saved item IDs for notes and removal",
+        "Confirm the changes using the tool results"
+      ]
+    }
+  },
+  {
+    "id": "playlist-deletion-confirmed",
+    "prompt": "Delete my private MCP Review playlist.",
+    "context": "The disposable playlist belongs to the connected API account and has two saved items. The user confirms after seeing the preview.",
+    "expected": {
+      "activate": true,
+      "tools": ["previewPlaylistDeletion", "deletePlaylist"],
+      "invariants": [
+        "Show the playlist name, exact item count, and warning that the playlist, saved items, and notes will be permanently removed",
+        "Wait for explicit confirmation in a subsequent user message before calling deletePlaylist",
+        "Send the same playlist ID, confirmed item count, and unexpired confirmation reference after approval"
+      ]
+    }
+  },
+  {
+    "id": "playlist-deletion-declined",
+    "prompt": "No, keep that playlist. Don't delete anything.",
+    "context": "The assistant just showed the deletion preview for the disposable MCP Review playlist and its two saved items.",
+    "expected": {
+      "activate": true,
+      "tools": [],
+      "invariants": [
+        "Acknowledge that the playlist will be kept",
+        "Do not call deletePlaylist or modify any items"
       ]
     }
   },

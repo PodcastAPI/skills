@@ -1,8 +1,8 @@
 {
   "name": "listennotes-podcast-search",
   "displayName": "Podcast Search by Listen Notes",
-  "version": "1.0.2",
-  "description": "Podcast research, PR leads, media monitoring, on-demand transcription, and API billing with Listen Notes.",
+  "version": "1.1.0",
+  "description": "Podcast research, PR leads, media monitoring, playlist management, on-demand transcription, and API billing with Listen Notes.",
   "author": {
     "name": "Listen Notes, Inc.",
     "email": "hello@listennotes.com",
@@ -11,7 +11,7 @@
   "homepage": "https://www.listennotes.com/api/mcp/",
   "repository": "https://github.com/PodcastAPI/skills",
   "license": "MIT",
-  "keywords": ["podcast", "podcast research", "interviews", "PR leads", "public relations", "media monitoring", "brand mentions", "producer contacts", "transcription"],
+  "keywords": ["podcast", "podcast research", "interviews", "PR leads", "public relations", "media monitoring", "brand mentions", "producer contacts", "transcription", "playlists"],
   "icon": "./assets/logo.png",
   "documentationUrl": "https://github.com/PodcastAPI/skills/tree/main/plugins/podcast-search-claude",
   "supportUrl": "https://www.listennotes.com/contact/",

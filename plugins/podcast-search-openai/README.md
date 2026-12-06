@@ -11,6 +11,7 @@ Published by **Listen Notes, Inc.** Contact: [hello@listennotes.com](mailto:hell
 - Check recent podcast episode titles and descriptions for mentions of a brand, company, competitor, or person, with dates and source links. Run a new search to check for later coverage; the plugin does not schedule alerts.
 - Filter results by publication date, episode count, and other supported criteria.
 - Explore recommendations, read playlists, and retrieve publisher-provided transcripts with an eligible API plan.
+- With additional permission, create and edit playlists owned by your API account, save or remove items, and edit item notes. Before deleting an entire playlist, check its item count and confirm permanent deletion.
 - Generate speaker-labeled transcripts for Listen Notes episodes. Review the estimated charge, per-minute rate, and included and remaining minutes before approving transcription in chat.
 - Check transcription status and list completed transcripts with signed links for available TXT, SRT, VTT, and word-level JSON files. Links expire after 15 minutes.
 - See your current Podcast API billing cycle, recorded request and transcription charges, remaining transcription minutes, and estimated total.
@@ -24,6 +25,8 @@ Cards require an MCP Apps-capable client and the connected server's card tools. 
 ## Connect your account
 
 When the client requests authorization, sign in to Listen Notes and select an existing Podcast API app. API account owners can also create an app during consent; team members select an existing app. The client can reuse an existing authorized connection.
+
+If you already connected, keep using the existing connection for research and playlist reads. When you first try to change a playlist, grant the additional permission when the client prompts you.
 
 You need Podcast API access through your own API account or an API team. See [API access information](https://www.listennotes.com/api/mcp/access/) for account and field requirements. Complete authorization through Listen Notes; keep API keys and access tokens out of chat.
 
@@ -40,8 +43,9 @@ The plugin transcribes episodes indexed by Listen Notes. [Privacy Policy](https:
 - "Find a transcript for this episode, or show me an estimate to generate one."
 - "Show my latest three completed transcripts with SRT download links."
 - "How much have I spent this billing cycle, and how many transcription minutes do I have left?"
+- "Create a private Listen Notes playlist called Interview Research and save these two episodes to it."
 
-The bundled [podcast-mcp skill](skills/podcast-mcp/SKILL.md) covers research, source links, transcription approval, downloads, and billing.
+The bundled [podcast-mcp skill](skills/podcast-mcp/SKILL.md) covers research, source links, transcription approval, downloads, billing, and playlist management.
 
 ## Install from a GitHub marketplace
 
