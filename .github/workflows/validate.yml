@@ -98,6 +98,7 @@ jobs:
             --exclude '^https://listen-api-test\.listennotes\.com/api/v2'
             --exclude '^https://(www\.)?listennotes\.com/'
             --exclude '^https://(www\.)?podcastapi\.com/'
+            --exclude '^https://claude\.ai/customize/plugins/id/3a9c4254-eab6-4eef-b193-2da9209f1d1e%40anthropic-plugin-directory$'
             --exclude '^https://www\.perplexity\.ai/computer/plugins/connectors/listen_notes$'
             './README.md'
             './AGENTS.md'
