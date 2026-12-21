@@ -20,11 +20,12 @@ Cards appear when the connected Claude client supports MCP Apps. Text and exact 
 
 ## Install and connect in Claude
 
-1. Open **Customize → Plugins → Add → Add marketplace** in Claude.ai or Claude Desktop and enter `https://github.com/PodcastAPI/skills`.
-2. Add **Podcast Search by Listen Notes** from the `podcastapi` marketplace. If you have a packaged ZIP, use **Add → Upload plugin** instead.
-3. Open the plugin's **Connectors** tab. Add the bundled Listen Notes connector if it is marked **Not added**, or select **Connect** if it is **Not connected**. On managed accounts, an organization owner may need to add it first.
-4. Complete OAuth on Listen Notes and choose an existing Podcast API app. API account owners can also create an app during authorization; team members select an existing app available through their API account.
-5. Start a conversation and ask a podcast research question. If a working connector already uses the server URL below, reuse it. Installing the skill alone does not authorize the connection.
+1. Open [Podcast Search by Listen Notes](https://claude.ai/customize/plugins/id/3a9c4254-eab6-4eef-b193-2da9209f1d1e%40anthropic-plugin-directory) in the Claude plugin directory, sign in, and select **Add**.
+2. Open **Connectors** on the plugin page. If Listen Notes is already connected, skip to step 4. Otherwise, select **Add** or **Connect** next to Listen Notes. On managed accounts, an organization owner may need to add it first.
+3. Complete OAuth on Listen Notes and select a Podcast API app. API account owners can also create an app during authorization. Team members select an existing app available through their API account.
+4. Start a chat and ask Claude to find podcasts or guest interviews with Listen Notes.
+
+If the directory is unavailable, open **Plugins → Add → Add marketplace** in Claude, enter `https://github.com/PodcastAPI/skills`, and add **Podcast Search by Listen Notes** from the `podcastapi` marketplace. With a packaged ZIP, use **Add → Upload plugin**. Then follow steps 2–4 above. The [Claude setup guide](https://www.listennotes.com/api/mcp/claude/) also covers manual MCP setup.
 
 | Connection | Value |
 | --- | --- |
@@ -35,6 +36,8 @@ Cards appear when the connected Claude client supports MCP Apps. Text and exact 
 Availability of plugin installation and connector controls depends on your Claude plan and organization settings. See [Claude's plugin installation documentation](https://claude.com/docs/plugins/overview).
 
 ## Install in Claude Code
+
+If you added the plugin in Claude, start Claude Code with the same account and run `/reload-plugins`. To install directly from this repository instead, run the following commands in Claude Code.
 
 ```text
 /plugin marketplace add PodcastAPI/skills

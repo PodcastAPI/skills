@@ -128,16 +128,18 @@ See the official [Codex Agent Skills documentation](https://developers.openai.co
 
 ### Claude plugins
 
-**Podcast Search by Listen Notes** combines the research skill with the hosted OAuth MCP connection for podcast research, on-demand transcription, and current-cycle API billing. In Claude.ai or Claude Desktop, open **Customize → Plugins → Add → Add marketplace**, enter `https://github.com/PodcastAPI/skills`, and add the research plugin. Open its **Connectors** tab to add or connect Listen Notes, then complete OAuth. A packaged ZIP can also be installed with **Add → Upload plugin**. Installation does not authorize an account; reuse an existing working connector for the same server URL.
+Add [Podcast Search by Listen Notes](https://claude.ai/customize/plugins/id/3a9c4254-eab6-4eef-b193-2da9209f1d1e%40anthropic-plugin-directory) from the Claude plugin directory. It combines the research skill with the hosted MCP connection for podcast research, on-demand transcription, and current-cycle API billing.
 
-For Claude Code:
+Open **Connectors** on the plugin page. If Listen Notes is already connected, you can start a chat. Otherwise, connect Listen Notes, sign in, select your Podcast API app, and approve access. The [Claude setup guide](https://www.listennotes.com/api/mcp/claude/) covers manual MCP setup.
+
+In Claude Code, start a session with the same Claude account and run `/reload-plugins`. To install directly from this repository instead, run the following commands in Claude Code.
 
 ```text
 /plugin marketplace add PodcastAPI/skills
 /plugin install listennotes-podcast-search@podcastapi
 ```
 
-Use `/mcp` to check the connection and complete OAuth, then invoke `/listennotes-podcast-search:podcast-mcp` or describe the research task. See the [Claude plugin documentation](plugins/podcast-search-claude/README.md) for features, account requirements, and examples. Plugin availability depends on the Claude plan and organization settings.
+Use `/mcp` to check the connection and complete OAuth if needed, then invoke `/listennotes-podcast-search:podcast-mcp` or describe the research task. See the [Claude plugin documentation](plugins/podcast-search-claude/README.md) for GitHub marketplace and ZIP installation, account requirements, and examples. Plugin availability depends on the Claude plan and organization settings.
 
 To build the Claude ZIP:
 
